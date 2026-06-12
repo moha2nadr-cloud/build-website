@@ -25,10 +25,10 @@ export function WelcomeScreen({ onStart }: { onStart: () => void }) {
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ delay: 0.05, type: "spring", stiffness: 300 }}
-          className="flex size-24 items-center justify-center overflow-hidden rounded-3xl bg-white shadow-lg shadow-primary/25"
+          className="flex size-44 items-center justify-center overflow-hidden rounded-3xl shadow-lg shadow-primary/25"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/logo.png" alt="سند" className="size-full object-contain p-2" />
+          <img src="/images/logo.png" alt="سند" className="size-full object-contain p-4" />
         </motion.div>
 
         <motion.div
