@@ -22,16 +22,6 @@ export function WelcomeScreen({ onStart }: { onStart: () => void }) {
     >
       <div className="flex w-full max-w-md flex-1 flex-col items-center justify-center gap-8 text-center">
         <motion.div
-          initial={{ scale: 0.8, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ delay: 0.05, type: "spring", stiffness: 300 }}
-          className="flex size-44 items-center justify-center overflow-hidden rounded-3xl shadow-lg shadow-primary/25"
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/logo.png" alt="سند" className="size-full object-contain p-4" />
-        </motion.div>
-
-        <motion.div
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.1, duration: 0.25 }}
@@ -93,7 +83,7 @@ export function WelcomeScreen({ onStart }: { onStart: () => void }) {
         href="https://studionova-team.vercel.app/"
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-8 flex flex-col items-center gap-0.5 text-xs text-muted-foreground transition-colors hover:text-primary"
+        className="mt-8 flex flex-col items-center gap-0.5 text-sm text-muted-foreground transition-colors hover:text-primary"
       >
         <span>{t("developedBy")}</span>
         <span className="font-semibold text-foreground">Nova Studio</span>
