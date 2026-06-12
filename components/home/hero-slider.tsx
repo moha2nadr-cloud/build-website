@@ -6,6 +6,13 @@ import { ImageOff } from "lucide-react"
 import { useApp } from "@/components/app-provider"
 import type { Slide } from "@/lib/db/schema"
 
+function parseBBCode(text: string): string {
+  return text
+    .replace(/\[img\](.*?)\[\/img\]/gi, '<img src="$1" alt="" class="max-h-96 w-full rounded-xl object-cover my-1" />')
+    .replace(/\[url=(.*?)\](.*?)\[\/url\]/gi, '<a href="$1" target="_blank" rel="noopener noreferrer" class="text-primary underline">$2</a>')
+    .replace(/\n/g, "<br />")
+}
+
 export function HeroSlider({
   slides,
   intervalSeconds,
@@ -55,7 +62,7 @@ export function HeroSlider({
           />
           {current.title && (
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4 pt-10">
-              <p className="text-sm font-bold text-white">{current.title}</p>
+              <p className="text-sm font-bold text-white" dangerouslySetInnerHTML={{ __html: parseBBCode(current.title) }} />
             </div>
           )}
         </motion.div>
