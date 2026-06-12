@@ -63,7 +63,7 @@ export const translations = {
     arabic: "العربية",
     english: "English",
     support: "الدعم الفني",
-    guide: "عن دليل",
+    guide: "عن تطبيق سند",
     version: "الإصدار",
     logout: "تسجيل الخروج",
     logoutWarning: "سوف تفقد كل بياناتك داخل التطبيق",
