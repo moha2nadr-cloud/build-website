@@ -1,0 +1,76 @@
+"use server"
+
+import { db } from "@/lib/db"
+import {
+  slides,
+  appSettings,
+  posts,
+  comments,
+  categories,
+  items,
+} from "@/lib/db/schema"
+import { asc, desc, eq, sql } from "drizzle-orm"
+
+export async function getAppContent() {
+  const [
+    slidesData,
+    settingsData,
+    postsData,
+    commentsData,
+    categoriesData,
+    itemsData,
+  ] = await Promise.all([
+    db.select().from(slides).orderBy(asc(slides.sortOrder), asc(slides.id)),
+    db.select().from(appSettings),
+    db
+      .select()
+      .from(posts)
+      .orderBy(desc(posts.pinned), desc(posts.createdAt)),
+    db.select().from(comments).orderBy(asc(comments.createdAt)),
+    db
+      .select()
+      .from(categories)
+      .orderBy(asc(categories.sortOrder), asc(categories.id)),
+    db.select().from(items).orderBy(asc(items.cardNumber), asc(items.id)),
+  ])
+
+  const settings: Record<string, string> = {}
+  for (const s of settingsData) settings[s.key] = s.value
+
+  return {
+    slides: slidesData,
+    settings,
+    posts: postsData,
+    comments: commentsData,
+    categories: categoriesData,
+    items: itemsData,
+  }
+}
+
+export type AppContent = Awaited<ReturnType<typeof getAppContent>>
+
+export async function likePost(postId: number, unlike: boolean) {
+  await db
+    .update(posts)
+    .set({
+      likesCount: unlike
+        ? sql`GREATEST(${posts.likesCount} - 1, 0)`
+        : sql`${posts.likesCount} + 1`,
+    })
+    .where(eq(posts.id, postId))
+}
+
+export async function addComment(
+  postId: number,
+  authorName: string,
+  content: string,
+) {
+  const trimmed = content.trim()
+  const author = authorName.trim()
+  if (!trimmed || !author) throw new Error("Invalid comment")
+  const [created] = await db
+    .insert(comments)
+    .values({ postId, authorName: author.slice(0, 100), content: trimmed.slice(0, 1000) })
+    .returning()
+  return created
+}
