@@ -19,7 +19,7 @@ export function AppShell() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -14 }}
-          transition={{ duration: 0.22, ease: "easeOut" }}
+          transition={{ duration: 0.15, ease: "easeOut" }}
         >
           {tab === "home" && <HomePage />}
           {tab === "sites" && <CatalogPage kind="site" />}

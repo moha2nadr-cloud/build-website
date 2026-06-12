@@ -61,7 +61,7 @@ export function ProfileForm({ onDone }: { onDone: () => void }) {
         <motion.div
           initial={{ y: 16, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.1 }}
+          transition={{ delay: 0.05, duration: 0.25 }}
           className="mb-8 flex flex-col items-center gap-2 text-center"
         >
           <div className="flex size-14 items-center justify-center rounded-2xl bg-secondary">
@@ -81,7 +81,7 @@ export function ProfileForm({ onDone }: { onDone: () => void }) {
               key={f.key}
               initial={{ y: 12, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.15 + i * 0.07 }}
+              transition={{ delay: 0.08 + i * 0.04, duration: 0.25 }}
               className="flex flex-col gap-1.5"
             >
               <label
@@ -121,7 +121,7 @@ export function ProfileForm({ onDone }: { onDone: () => void }) {
           <motion.button
             initial={{ y: 12, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.45 }}
+            transition={{ delay: 0.25, duration: 0.25 }}
             type="submit"
             className="mt-2 flex w-full items-center justify-center gap-2 rounded-2xl bg-primary px-6 py-4 text-base font-semibold text-primary-foreground transition-transform active:scale-[0.98]"
           >

@@ -26,21 +26,19 @@ export function ToolCard({ item, index }: { item: Item; index: number }) {
       layout
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: Math.min(index * 0.04, 0.3) }}
+      transition={{ delay: Math.min(index * 0.03, 0.2), duration: 0.25 }}
       className="flex flex-col rounded-3xl border border-border bg-card p-5 shadow-sm"
     >
-      <div className="flex items-start gap-4">
-        <div className="flex flex-col items-center gap-2">
-          <span className="text-4xl font-bold leading-none text-primary/30">
-            {item.cardNumber}
-          </span>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={item.iconUrl || "/placeholder.svg?height=56&width=56"}
-            alt=""
-            className="size-14 rounded-2xl border border-border bg-secondary object-contain p-1.5"
-          />
-        </div>
+      <div className="flex items-start gap-3">
+        <span className="shrink-0 text-5xl font-bold leading-none text-primary/30">
+          {item.cardNumber}
+        </span>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={item.iconUrl || "/placeholder.svg?height=56&width=56"}
+          alt=""
+          className="size-14 shrink-0 rounded-2xl border border-border bg-secondary object-contain p-1.5"
+        />
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <h3 className="text-balance text-xl font-bold leading-tight text-card-foreground">
             {item.name}

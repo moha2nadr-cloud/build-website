@@ -147,7 +147,7 @@ export function CatalogPage({ kind }: { kind: "site" | "tool" }) {
           <div
             className={
               kind === "site"
-                ? "grid grid-cols-1 gap-4 sm:grid-cols-2"
+                ? "grid grid-cols-2 gap-3"
                 : "flex flex-col gap-4"
             }
           >

@@ -110,7 +110,7 @@ export function SettingsPage() {
       <motion.button
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.1 }}
+        transition={{ delay: 0.05, duration: 0.25 }}
         onClick={() => setLogoutOpen(true)}
         className="flex items-center gap-3 rounded-3xl border border-destructive/30 bg-card px-5 py-4 transition-colors hover:bg-destructive/5"
       >
@@ -125,7 +125,7 @@ export function SettingsPage() {
       <motion.a
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 0.2 }}
+        transition={{ delay: 0.1, duration: 0.25 }}
         href="https://studionova-team.vercel.app/"
         target="_blank"
         rel="noopener noreferrer"

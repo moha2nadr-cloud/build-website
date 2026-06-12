@@ -5,7 +5,7 @@ import { ArrowLeft, Sparkles, Wrench, GraduationCap } from "lucide-react"
 import { useApp } from "@/components/app-provider"
 
 export function WelcomeScreen({ onStart }: { onStart: () => void }) {
-  const { t, lang } = useApp()
+  const { t } = useApp()
 
   const stats = [
     { icon: Sparkles, value: "+500", label: t("statAi") },
@@ -24,18 +24,17 @@ export function WelcomeScreen({ onStart }: { onStart: () => void }) {
         <motion.div
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          transition={{ delay: 0.1, type: "spring", stiffness: 200 }}
-          className="flex size-20 items-center justify-center rounded-3xl bg-primary shadow-lg shadow-primary/25"
+          transition={{ delay: 0.05, type: "spring", stiffness: 300 }}
+          className="flex size-24 items-center justify-center overflow-hidden rounded-3xl bg-white shadow-lg shadow-primary/25"
         >
-          <span className="text-3xl font-bold text-primary-foreground">
-            {lang === "ar" ? "سَ" : "S"}
-          </span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/logo.png" alt="سند" className="size-full object-contain p-2" />
         </motion.div>
 
         <motion.div
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.2 }}
+          transition={{ delay: 0.1, duration: 0.25 }}
           className="flex flex-col gap-3"
         >
           <h1 className="text-balance text-3xl font-bold text-foreground">
@@ -52,7 +51,7 @@ export function WelcomeScreen({ onStart }: { onStart: () => void }) {
         <motion.div
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.35 }}
+          transition={{ delay: 0.18, duration: 0.25 }}
           className="grid w-full grid-cols-3 gap-3"
         >
           {stats.map((s) => (
@@ -74,7 +73,7 @@ export function WelcomeScreen({ onStart }: { onStart: () => void }) {
         <motion.div
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.5 }}
+          transition={{ delay: 0.25, duration: 0.25 }}
           className="w-full rounded-3xl border border-border bg-card p-3 shadow-sm"
         >
           <button
@@ -90,7 +89,7 @@ export function WelcomeScreen({ onStart }: { onStart: () => void }) {
       <motion.a
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 0.7 }}
+        transition={{ delay: 0.35, duration: 0.25 }}
         href="https://studionova-team.vercel.app/"
         target="_blank"
         rel="noopener noreferrer"

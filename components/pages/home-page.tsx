@@ -19,17 +19,13 @@ export function HomePage() {
       <motion.header
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="flex items-center justify-between"
+        transition={{ duration: 0.25 }}
+        className="flex items-center"
       >
-        <div className="flex flex-col">
-          <span className="text-sm text-muted-foreground">{t("hello")}</span>
-          <h1 className="text-xl font-bold text-foreground">
-            {user?.name ?? ""}
-          </h1>
-        </div>
-        <div className="flex size-11 items-center justify-center rounded-2xl bg-primary text-lg font-bold text-primary-foreground">
-          {user?.name?.charAt(0) ?? ""}
-        </div>
+        <h1 className="flex items-baseline gap-2 text-xl font-bold text-foreground">
+          <span className="text-muted-foreground">{t("hello")}</span>
+          <span>{user?.name ?? ""}</span>
+        </h1>
       </motion.header>
 
       {isLoading ? (
