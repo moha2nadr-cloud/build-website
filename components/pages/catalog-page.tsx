@@ -106,16 +106,6 @@ export function CatalogPage({ kind }: { kind: "site" | "tool" }) {
           animate={{ opacity: 1 }}
           className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]"
         >
-          <button
-            onClick={() => setCategoryId(null)}
-            className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
-              categoryId === null
-                ? "bg-primary text-primary-foreground"
-                : "border border-border bg-card text-muted-foreground"
-            }`}
-          >
-            {t("all")}
-          </button>
           {kindCategories.map((c) => (
             <button
               key={c.id}
