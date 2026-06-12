@@ -8,6 +8,13 @@ import { likePost, addComment } from "@/app/actions/content"
 import { useContent } from "@/hooks/use-content"
 import type { Post, Comment } from "@/lib/db/schema"
 
+function parseBBCode(text: string): string {
+  return text
+    .replace(/\[img\](.*?)\[\/img\]/gi, '<img src="$1" alt="" class="max-h-96 w-full rounded-xl object-cover my-1" />')
+    .replace(/\[url=(.*?)\](.*?)\[\/url\]/gi, '<a href="$1" target="_blank" rel="noopener noreferrer" class="text-primary underline">$2</a>')
+    .replace(/\n/g, "<br />")
+}
+
 export function PostCard({
   post,
   postComments,
@@ -81,9 +88,10 @@ export function PostCard({
           {post.title}
         </h3>
         {post.content && (
-          <p className="whitespace-pre-wrap text-sm leading-relaxed text-muted-foreground">
-            {post.content}
-          </p>
+          <div
+            className="text-sm leading-relaxed text-muted-foreground [&>br]:content-['']"
+            dangerouslySetInnerHTML={{ __html: parseBBCode(post.content) }}
+          />
         )}
       </div>
 
