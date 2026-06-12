@@ -12,7 +12,7 @@ import {
 import { eq } from "drizzle-orm"
 import { cookies } from "next/headers"
 
-const ADMIN_PASSWORD = "nextlevel247851"
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD!
 const ADMIN_COOKIE = "sanad_admin"
 const ADMIN_TOKEN = "sanad-admin-session-v1"
 
