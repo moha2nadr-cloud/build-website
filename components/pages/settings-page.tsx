@@ -47,7 +47,7 @@ export function SettingsPage() {
     {
       icon: LifeBuoy,
       label: t("support"),
-      value: settings.support_email || "",
+      value: "",
       onClick: () => setSupportOpen(true),
     },
     {
