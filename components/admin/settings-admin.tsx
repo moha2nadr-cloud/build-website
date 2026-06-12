@@ -8,6 +8,7 @@ import { Field, inputClass } from "@/components/admin/ui"
 
 const FIELDS: { key: string; label: string; dir?: "ltr" | "rtl"; textarea?: boolean }[] = [
   { key: "support_email", label: "بريد الدعم الفني", dir: "ltr" },
+  { key: "support_whatsapp", label: "رقم واتساب الدعم", dir: "ltr" },
   { key: "app_version", label: "إصدار التطبيق", dir: "ltr" },
   { key: "guide_text", label: "نص دليل الاستخدام", textarea: true },
 ]

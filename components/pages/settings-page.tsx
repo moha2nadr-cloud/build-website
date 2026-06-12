@@ -13,6 +13,8 @@ import {
   Sun,
   Moon,
   Check,
+  Mail,
+  MessageCircle,
 } from "lucide-react"
 import { useApp } from "@/components/app-provider"
 import { useContent } from "@/hooks/use-content"
@@ -26,6 +28,7 @@ export function SettingsPage() {
   const [themeOpen, setThemeOpen] = useState(false)
   const [langOpen, setLangOpen] = useState(false)
   const [guideOpen, setGuideOpen] = useState(false)
+  const [supportOpen, setSupportOpen] = useState(false)
   const [logoutOpen, setLogoutOpen] = useState(false)
 
   const rows = [
@@ -45,11 +48,7 @@ export function SettingsPage() {
       icon: LifeBuoy,
       label: t("support"),
       value: settings.support_email || "",
-      onClick: () => {
-        if (settings.support_email) {
-          window.location.href = `mailto:${settings.support_email}`
-        }
-      },
+      onClick: () => setSupportOpen(true),
     },
     {
       icon: BookOpen,
@@ -209,6 +208,43 @@ export function SettingsPage() {
         <p className="whitespace-pre-wrap text-sm leading-relaxed text-muted-foreground">
           {settings.guide_text || "—"}
         </p>
+      </Modal>
+
+      {/* Support modal */}
+      <Modal
+        open={supportOpen}
+        onClose={() => setSupportOpen(false)}
+        title={t("support")}
+      >
+        <div className="flex flex-col gap-3">
+          {settings.support_email && (
+            <a
+              href={`mailto:${settings.support_email}`}
+              className="flex items-center gap-3 rounded-2xl bg-secondary px-4 py-3.5 text-sm font-semibold text-secondary-foreground transition-colors hover:bg-accent"
+            >
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10">
+                <Mail className="size-4 text-primary" />
+              </span>
+              <span dir="ltr">{settings.support_email}</span>
+            </a>
+          )}
+          {settings.support_whatsapp && (
+            <a
+              href={`https://wa.me/${settings.support_whatsapp.replace(/[^0-9]/g, "")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 rounded-2xl bg-secondary px-4 py-3.5 text-sm font-semibold text-secondary-foreground transition-colors hover:bg-accent"
+            >
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10">
+                <MessageCircle className="size-4 text-primary" />
+              </span>
+              <span dir="ltr">{settings.support_whatsapp}</span>
+            </a>
+          )}
+          {!settings.support_email && !settings.support_whatsapp && (
+            <p className="text-sm text-muted-foreground">—</p>
+          )}
+        </div>
       </Modal>
 
       {/* Logout modal */}
