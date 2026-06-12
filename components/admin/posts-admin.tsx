@@ -1,190 +1,232 @@
 "use client"
 
 import { useState } from "react"
-import useSWR from "swr"
-import { Pencil, Pin, Plus, Trash2 } from "lucide-react"
+import { Plus, Pencil, Trash2, Pin, MessageCircle } from "lucide-react"
+import { useContent } from "@/hooks/use-content"
 import {
-  adminCreatePost,
-  adminDeletePost,
-  adminUpdatePost,
+  createPost,
+  updatePost,
+  deletePost,
+  deleteComment,
 } from "@/app/actions/admin"
-import { getPosts } from "@/app/actions/content"
-import type { Post } from "@/lib/db/schema"
+import { Field, inputClass, ImagePicker } from "@/components/admin/ui"
 import { Modal } from "@/components/modal"
-import {
-  AdminButton,
-  AdminEmpty,
-  AdminField,
-  AdminInput,
-  AdminSection,
-  AdminTextarea,
-} from "@/components/admin/ui"
+import type { Post } from "@/lib/db/schema"
 
-export function PostsAdmin({ password }: { password: string }) {
-  const { data: posts, mutate } = useSWR("admin-posts", () => getPosts())
-  const [open, setOpen] = useState(false)
+export function PostsAdmin() {
+  const { content, mutate } = useContent()
+  const [editorOpen, setEditorOpen] = useState(false)
   const [editing, setEditing] = useState<Post | null>(null)
   const [busy, setBusy] = useState(false)
 
   const [title, setTitle] = useState("")
-  const [content, setContent] = useState("")
+  const [body, setBody] = useState("")
   const [imageUrl, setImageUrl] = useState("")
   const [publisher, setPublisher] = useState("")
   const [pinned, setPinned] = useState(false)
 
-  function openCreate() {
+  const posts = content?.posts ?? []
+  const comments = content?.comments ?? []
+
+  const openCreate = () => {
     setEditing(null)
     setTitle("")
-    setContent("")
+    setBody("")
     setImageUrl("")
-    setPublisher("")
+    setPublisher("سَند")
     setPinned(false)
-    setOpen(true)
+    setEditorOpen(true)
   }
 
-  function openEdit(post: Post) {
-    setEditing(post)
-    setTitle(post.title)
-    setContent(post.content ?? "")
-    setImageUrl(post.imageUrl ?? "")
-    setPublisher(post.publisherName)
-    setPinned(post.pinned)
-    setOpen(true)
+  const openEdit = (p: Post) => {
+    setEditing(p)
+    setTitle(p.title)
+    setBody(p.content ?? "")
+    setImageUrl(p.imageUrl ?? "")
+    setPublisher(p.publisherName)
+    setPinned(p.pinned)
+    setEditorOpen(true)
   }
 
-  async function handleSave() {
-    if (!title.trim()) return
+  const handleSave = async () => {
+    if (!title.trim() || busy) return
     setBusy(true)
     try {
-      const payload = {
+      const data = {
         postType: imageUrl.trim() ? "image" : "text",
         title: title.trim(),
-        content: content.trim(),
-        imageUrl: imageUrl.trim(),
+        content: body.trim() || undefined,
+        imageUrl: imageUrl.trim() || undefined,
         publisherName: publisher.trim() || "سَند",
         pinned,
       }
-      if (editing) {
-        await adminUpdatePost(password, editing.id, payload)
-      } else {
-        await adminCreatePost(password, payload)
-      }
+      if (editing) await updatePost(editing.id, data)
+      else await createPost(data)
       await mutate()
-      setOpen(false)
+      setEditorOpen(false)
     } finally {
       setBusy(false)
     }
   }
 
-  async function handleDelete(id: number) {
-    await adminDeletePost(password, id)
+  const handleDelete = async (id: number) => {
+    if (!confirm("حذف هذا المنشور وكل تعليقاته؟")) return
+    await deletePost(id)
+    await mutate()
+  }
+
+  const handleDeleteComment = async (id: number) => {
+    await deleteComment(id)
     await mutate()
   }
 
   return (
-    <AdminSection
-      title="المنشورات"
-      action={
-        <AdminButton onClick={openCreate}>
-          <Plus className="size-4" />
-          منشور جديد
-        </AdminButton>
-      }
-    >
-      {!posts?.length ? (
-        <AdminEmpty text="لا توجد منشورات بعد" />
-      ) : (
-        <ul className="flex flex-col gap-3">
-          {posts.map((post) => (
-            <li
-              key={post.id}
-              className="flex items-center gap-3 rounded-xl border border-border bg-card p-3"
+    <div className="flex flex-col gap-4">
+      <button
+        onClick={openCreate}
+        className="flex items-center justify-center gap-2 rounded-2xl border border-dashed border-primary bg-primary/5 py-3.5 text-sm font-semibold text-primary"
+      >
+        <Plus className="size-4" />
+        إضافة منشور
+      </button>
+
+      <div className="flex flex-col gap-3">
+        {posts.map((p) => {
+          const postComments = comments.filter((c) => c.postId === p.id)
+          return (
+            <div
+              key={p.id}
+              className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-3"
             >
-              {post.imageUrl ? (
-                <img
-                  src={post.imageUrl || "/placeholder.svg"}
-                  alt=""
-                  className="size-12 shrink-0 rounded-lg object-cover"
-                />
-              ) : null}
-              <div className="min-w-0 flex-1">
-                <p className="flex items-center gap-1.5 truncate text-sm font-semibold text-foreground">
-                  {post.pinned ? (
-                    <Pin className="size-3.5 shrink-0 text-primary" />
-                  ) : null}
-                  {post.title}
-                </p>
-                <p className="truncate text-xs text-muted-foreground">
-                  {post.publisherName} · {post.likesCount} إعجاب
-                </p>
-              </div>
-              <div className="flex shrink-0 items-center gap-1">
+              <div className="flex items-start gap-3">
+                {p.imageUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={p.imageUrl || "/placeholder.svg"}
+                    alt=""
+                    className="h-14 w-14 shrink-0 rounded-xl border border-border object-cover"
+                  />
+                ) : null}
+                <div className="min-w-0 flex-1">
+                  <p className="flex items-center gap-1.5 text-sm font-bold text-card-foreground">
+                    {p.pinned ? <Pin className="size-3.5 shrink-0 text-primary" /> : null}
+                    <span className="truncate">{p.title}</span>
+                  </p>
+                  <p className="truncate text-xs text-muted-foreground">
+                    {p.publisherName} · {p.likesCount} إعجاب · {postComments.length} تعليق
+                  </p>
+                </div>
                 <button
-                  type="button"
-                  onClick={() => openEdit(post)}
-                  className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-                  aria-label="تعديل المنشور"
+                  onClick={() => openEdit(p)}
+                  aria-label="تعديل"
+                  className="flex size-9 items-center justify-center rounded-xl bg-secondary text-secondary-foreground"
                 >
                   <Pencil className="size-4" />
                 </button>
                 <button
-                  type="button"
-                  onClick={() => handleDelete(post.id)}
-                  className="rounded-lg p-2 text-destructive transition-colors hover:bg-destructive/10"
-                  aria-label="حذف المنشور"
+                  onClick={() => handleDelete(p.id)}
+                  aria-label="حذف"
+                  className="flex size-9 items-center justify-center rounded-xl bg-destructive/10 text-destructive"
                 >
                   <Trash2 className="size-4" />
                 </button>
               </div>
-            </li>
-          ))}
-        </ul>
-      )}
+
+              {postComments.length > 0 && (
+                <div className="flex flex-col gap-2 rounded-xl bg-secondary/60 p-2.5">
+                  <p className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+                    <MessageCircle className="size-3.5" />
+                    التعليقات
+                  </p>
+                  {postComments.map((c) => (
+                    <div
+                      key={c.id}
+                      className="flex items-start gap-2 rounded-lg bg-card p-2 text-xs"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <span className="font-bold text-card-foreground">
+                          {c.authorName}:{" "}
+                        </span>
+                        <span className="text-muted-foreground">{c.content}</span>
+                      </div>
+                      <button
+                        onClick={() => handleDeleteComment(c.id)}
+                        aria-label="حذف التعليق"
+                        className="shrink-0 text-destructive"
+                      >
+                        <Trash2 className="size-3.5" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )
+        })}
+        {posts.length === 0 && (
+          <p className="rounded-2xl border border-dashed border-border bg-secondary py-8 text-center text-sm text-muted-foreground">
+            لا توجد منشورات
+          </p>
+        )}
+      </div>
 
       <Modal
-        open={open}
-        onClose={() => setOpen(false)}
-        title={editing ? "تعديل المنشور" : "منشور جديد"}
+        open={editorOpen}
+        onClose={() => setEditorOpen(false)}
+        title={editing ? "تعديل منشور" : "إضافة منشور"}
       >
         <div className="flex flex-col gap-4">
-          <AdminField label="العنوان">
-            <AdminInput value={title} onChange={(e) => setTitle(e.target.value)} />
-          </AdminField>
-          <AdminField label="المحتوى">
-            <AdminTextarea
+          <Field label="العنوان">
+            <input
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              className={inputClass}
+            />
+          </Field>
+          <Field label="المحتوى">
+            <textarea
               rows={4}
-              value={content}
-              onChange={(e) => setContent(e.target.value)}
+              value={body}
+              onChange={(e) => setBody(e.target.value)}
+              className={inputClass + " resize-none"}
             />
-          </AdminField>
-          <AdminField label="رابط الصورة (اختياري)">
-            <AdminInput
-              dir="ltr"
-              placeholder="https://..."
-              value={imageUrl}
-              onChange={(e) => setImageUrl(e.target.value)}
-            />
-          </AdminField>
-          <AdminField label="اسم الناشر">
-            <AdminInput
+          </Field>
+          <Field label="صورة المنشور (اختياري)">
+            <ImagePicker value={imageUrl} onChange={setImageUrl} />
+          </Field>
+          <Field label="اسم الناشر">
+            <input
               value={publisher}
               onChange={(e) => setPublisher(e.target.value)}
+              className={inputClass}
             />
-          </AdminField>
-          <label className="flex items-center gap-2 text-sm text-foreground">
+          </Field>
+          <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-foreground">
             <input
               type="checkbox"
               checked={pinned}
               onChange={(e) => setPinned(e.target.checked)}
-              className="size-4 accent-primary"
+              className="size-4 accent-[var(--primary)]"
             />
             تثبيت المنشور في الأعلى
           </label>
-          <AdminButton onClick={handleSave} disabled={busy || !title.trim()}>
-            {busy ? "جارٍ الحفظ..." : "حفظ"}
-          </AdminButton>
+          <div className="flex gap-2">
+            <button
+              onClick={handleSave}
+              disabled={busy || !title.trim()}
+              className="flex-1 rounded-2xl bg-primary py-3 text-sm font-semibold text-primary-foreground disabled:opacity-50"
+            >
+              حفظ
+            </button>
+            <button
+              onClick={() => setEditorOpen(false)}
+              className="flex-1 rounded-2xl bg-secondary py-3 text-sm font-semibold text-secondary-foreground"
+            >
+              إلغاء
+            </button>
+          </div>
         </div>
       </Modal>
-    </AdminSection>
+    </div>
   )
 }
