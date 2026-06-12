@@ -25,13 +25,13 @@ export function Modal({
       aria-label={title}
     >
       <div
-        className={`absolute inset-0 bg-foreground/40 transition-opacity duration-150 ${
+        className={`absolute inset-0 bg-foreground/40 transition-opacity duration-200 ${
           open ? "opacity-100" : "opacity-0"
         }`}
       />
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`max-h-[85dvh] w-full max-w-md overflow-y-auto rounded-t-3xl border border-border bg-card p-6 shadow-xl transition-all duration-150 sm:rounded-3xl ${
+        className={`max-h-[85dvh] w-full max-w-md overflow-y-auto rounded-t-3xl border border-border bg-card p-6 shadow-xl transition-all duration-200 sm:rounded-3xl ${
           open
             ? "translate-y-0 opacity-100"
             : "translate-y-10 opacity-0"
