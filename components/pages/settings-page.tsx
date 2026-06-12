@@ -129,7 +129,7 @@ export function SettingsPage() {
         href="https://studionova-team.vercel.app/"
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-4 flex flex-col items-center gap-0.5 text-sm text-muted-foreground transition-colors hover:text-primary"
+        className="mt-4 flex flex-col items-center gap-0.5 text-base text-muted-foreground transition-colors hover:text-primary"
       >
         <span>{t("developedBy")}</span>
         <span className="font-semibold text-primary">Nova Studio</span>
