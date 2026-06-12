@@ -14,7 +14,7 @@ import {
   Moon,
   Check,
   Mail,
-  MessageCircle,
+  Phone,
 } from "lucide-react"
 import { useApp } from "@/components/app-provider"
 import { useContent } from "@/hooks/use-content"
@@ -236,7 +236,7 @@ export function SettingsPage() {
               className="flex items-center gap-3 rounded-2xl bg-secondary px-4 py-3.5 text-sm font-semibold text-secondary-foreground transition-colors hover:bg-accent"
             >
               <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10">
-                <MessageCircle className="size-4 text-primary" />
+                <Phone className="size-4 text-primary" />
               </span>
               <span dir="ltr">{settings.support_whatsapp}</span>
             </a>
