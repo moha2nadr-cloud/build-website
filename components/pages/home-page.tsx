@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Mail, Phone, Globe, Newspaper } from "lucide-react"
+import { Newspaper } from "lucide-react"
 import { useApp } from "@/components/app-provider"
 import { useContent } from "@/hooks/use-content"
 import { HeroSlider } from "@/components/home/hero-slider"
@@ -68,57 +68,6 @@ export function HomePage() {
         )}
       </section>
 
-      <motion.footer
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        className="rounded-3xl border border-border bg-card p-6"
-      >
-        <h2 className="mb-4 text-lg font-bold text-card-foreground">
-          Nova Studio
-        </h2>
-        <div className="flex flex-col gap-3">
-          {settings.footer_email && (
-            <a
-              href={`mailto:${settings.footer_email}`}
-              className="flex items-center gap-3 text-sm text-muted-foreground transition-colors hover:text-primary"
-            >
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-secondary">
-                <Mail className="size-4 text-primary" />
-              </span>
-              <span dir="ltr">{settings.footer_email}</span>
-            </a>
-          )}
-          {settings.footer_whatsapp && (
-            <a
-              href={`https://wa.me/${settings.footer_whatsapp.replace(/[^0-9]/g, "")}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3 text-sm text-muted-foreground transition-colors hover:text-primary"
-            >
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-secondary">
-                <Phone className="size-4 text-primary" />
-              </span>
-              <span dir="ltr">{settings.footer_whatsapp}</span>
-            </a>
-          )}
-          {settings.footer_website && (
-            <a
-              href={settings.footer_website}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3 text-sm text-muted-foreground transition-colors hover:text-primary"
-            >
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-secondary">
-                <Globe className="size-4 text-primary" />
-              </span>
-              <span dir="ltr" className="truncate">
-                {settings.footer_website}
-              </span>
-            </a>
-          )}
-        </div>
-      </motion.footer>
     </div>
   )
 }

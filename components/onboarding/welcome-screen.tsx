@@ -86,7 +86,7 @@ export function WelcomeScreen({ onStart }: { onStart: () => void }) {
         className="-mt-14 flex flex-col items-center gap-0.5 text-base text-muted-foreground transition-colors hover:text-primary"
       >
         <span>{t("developedBy")}</span>
-        <span className="font-semibold text-foreground">Nova Studio</span>
+        <span className="font-semibold text-primary">Nova Studio</span>
       </motion.a>
     </motion.div>
   )
