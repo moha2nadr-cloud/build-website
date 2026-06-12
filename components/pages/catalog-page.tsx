@@ -25,7 +25,7 @@ export function CatalogPage({ kind }: { kind: "site" | "tool" }) {
   const { content, isLoading } = useContent()
   const [query, setQuery] = useState("")
   const [sort, setSort] = useState<SortOption>("default")
-  const [categoryId, setCategoryId] = useState<number | null>(null)
+  const [categoryId, setCategoryId] = useState<number | null>(kind === "site" ? 5 : 33)
   const [filterOpen, setFilterOpen] = useState(false)
 
   const kindCategories = useMemo(
