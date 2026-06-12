@@ -10,7 +10,7 @@ import type { Post, Comment } from "@/lib/db/schema"
 
 function parseBBCode(text: string): string {
   return text
-    .replace(/\[img\](.*?)\[\/img\]/gi, '<img src="$1" alt="" class="max-h-96 w-full rounded-xl object-cover my-1" />')
+    .replace(/\[img\](.*?)\[\/img\]/gi, '<img src="$1" alt="" referrerPolicy="no-referrer" class="max-h-96 w-full rounded-xl object-cover my-1" />')
     .replace(/\[url=(.*?)\](.*?)\[\/url\]/gi, '<a href="$1" target="_blank" rel="noopener noreferrer" class="text-primary underline">$2</a>')
     .replace(/\n/g, "<br />")
 }
@@ -100,6 +100,7 @@ export function PostCard({
         <img
           src={post.imageUrl || "/placeholder.svg"}
           alt={post.title}
+          referrerPolicy="no-referrer"
           className="max-h-96 w-full object-cover"
         />
       )}
