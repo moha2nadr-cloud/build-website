@@ -35,7 +35,8 @@ export function CatalogPage({ kind }: { kind: "site" | "tool" }) {
 
   const filtered = useMemo(() => {
     let list = (content?.items ?? []).filter((i) => i.kind === kind)
-    if (categoryId !== null) {
+    const q = query.trim().toLowerCase()
+    if (categoryId !== null && !q) {
       list = list.filter((i) => i.categoryId === categoryId)
     }
     const q = query.trim().toLowerCase()
