@@ -8,16 +8,12 @@ import { FavoritesPage } from "@/components/pages/favorites-page"
 import { SettingsPage } from "@/components/pages/settings-page"
 import { AiChat } from "@/components/pages/ai-chat"
 
-const defaultScroll: Record<Tab, number> = { home: 0, sites: 0, tools: 0, ai: 0, favorites: 0, settings: 0 }
-
 export function AppShell() {
   const [tab, setTab] = useState<Tab>("home")
-  const scrollPos = useRef<Record<Tab, number>>({ ...defaultScroll })
 
   const handleChangeTab = useCallback((newTab: Tab) => {
-    scrollPos.current[tab] = window.scrollY
     setTab(newTab)
-  }, [tab])
+  }, [])
 
   // Back button: stay in SPA, go to home
   useEffect(() => {
@@ -38,24 +34,15 @@ export function AppShell() {
     prevTabRef.current = tab
   }, [tab])
 
-  // Restore scroll when tab changes
-  const prevTab = useRef(tab)
-  if (prevTab.current !== tab) {
-    prevTab.current = tab
-    requestAnimationFrame(() => {
-      window.scrollTo(0, scrollPos.current[tab])
-    })
-  }
-
   return (
     <div className="mx-auto min-h-dvh w-full max-w-lg bg-background">
       <main>
-        {tab === "home" && <HomePage onOpenSettings={() => setTab("settings")} />}
-        {tab === "sites" && <CatalogPage kind="site" />}
-        {tab === "tools" && <CatalogPage kind="tool" />}
-        {tab === "ai" && <AiChat />}
-        {tab === "favorites" && <FavoritesPage />}
-        {tab === "settings" && <SettingsPage />}
+        <section className={tab === "home" ? "" : "hidden"}><HomePage onOpenSettings={() => setTab("settings")} /></section>
+        <section className={tab === "sites" ? "" : "hidden"}><CatalogPage kind="site" /></section>
+        <section className={tab === "tools" ? "" : "hidden"}><CatalogPage kind="tool" /></section>
+        <section className={tab === "ai" ? "" : "hidden"}><AiChat /></section>
+        <section className={tab === "favorites" ? "" : "hidden"}><FavoritesPage /></section>
+        <section className={tab === "settings" ? "" : "hidden"}><SettingsPage /></section>
       </main>
       <BottomNav active={tab} onChange={handleChangeTab} />
     </div>
