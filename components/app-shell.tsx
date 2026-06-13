@@ -43,13 +43,13 @@ export function AppShell() {
 
   return (
     <div className="mx-auto w-full max-w-lg bg-background">
-      <main className="relative">
-        <section className={`transition-all duration-200 ease-out ${tab === "home" ? "relative opacity-100 translate-y-0" : "pointer-events-none absolute inset-0 opacity-0 translate-y-2"}`}><HomePage onOpenSettings={() => setTab("settings")} /></section>
-        <section className={`transition-all duration-200 ease-out ${tab === "sites" ? "relative opacity-100 translate-y-0" : "pointer-events-none absolute inset-0 opacity-0 translate-y-2"}`}><CatalogPage kind="site" /></section>
-        <section className={`transition-all duration-200 ease-out ${tab === "tools" ? "relative opacity-100 translate-y-0" : "pointer-events-none absolute inset-0 opacity-0 translate-y-2"}`}><CatalogPage kind="tool" /></section>
-        <section className={`transition-all duration-200 ease-out ${tab === "ai" ? "relative opacity-100 translate-y-0" : "pointer-events-none absolute inset-0 opacity-0 translate-y-2"}`}><AiChat /></section>
-        <section className={`transition-all duration-200 ease-out ${tab === "favorites" ? "relative opacity-100 translate-y-0" : "pointer-events-none absolute inset-0 opacity-0 translate-y-2"}`}><FavoritesPage /></section>
-        <section className={`transition-all duration-200 ease-out ${tab === "settings" ? "relative opacity-100 translate-y-0" : "pointer-events-none absolute inset-0 opacity-0 translate-y-2"}`}><SettingsPage /></section>
+      <main>
+        <section style={{ display: tab === "home" ? "" : "none" }}><HomePage onOpenSettings={() => setTab("settings")} /></section>
+        <section style={{ display: tab === "sites" ? "" : "none" }}><CatalogPage kind="site" /></section>
+        <section style={{ display: tab === "tools" ? "" : "none" }}><CatalogPage kind="tool" /></section>
+        <section style={{ display: tab === "ai" ? "" : "none" }}><AiChat /></section>
+        <section style={{ display: tab === "favorites" ? "" : "none" }}><FavoritesPage /></section>
+        <section style={{ display: tab === "settings" ? "" : "none" }}><SettingsPage /></section>
       </main>
       <BottomNav active={tab} onChange={handleChangeTab} />
     </div>
