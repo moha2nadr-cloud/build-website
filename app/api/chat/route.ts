@@ -39,8 +39,17 @@ export async function POST(req: Request) {
     })
 
     const data = await res.json()
+
+    if (!res.ok) {
+      return NextResponse.json(
+        { error: data?.error?.message || `Groq API error: ${res.status}` },
+        { status: res.status },
+      )
+    }
+
     return NextResponse.json(data)
-  } catch {
-    return NextResponse.json({ error: "فشل الاتصال بخدمة المساعد" }, { status: 500 })
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : "فشل الاتصال بخدمة المساعد"
+    return NextResponse.json({ error: msg }, { status: 500 })
   }
 }

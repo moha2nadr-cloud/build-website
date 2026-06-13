@@ -41,12 +41,22 @@ export function AiChat() {
         }),
       })
       const data = await res.json()
-      const reply = data.choices?.[0]?.message?.content || "عذراً، حدث خطأ."
+
+      if (!res.ok) {
+        const errMsg = data?.error || `HTTP ${res.status}`
+        throw new Error(errMsg)
+      }
+
+      const reply = data.choices?.[0]?.message?.content || "عذراً، لم أتمكن من الحصول على رد."
       setMessages((prev) => [...prev, { role: "assistant", content: reply }])
-    } catch {
+    } catch (e) {
+      const errMsg = e instanceof Error ? e.message : "خطأ غير معروف"
       setMessages((prev) => [
         ...prev,
-        { role: "assistant", content: "عذراً، حدث خطأ في الاتصال." },
+        {
+          role: "assistant",
+          content: `❌ ${errMsg}`,
+        },
       ])
     } finally {
       setLoading(false)
