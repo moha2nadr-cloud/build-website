@@ -12,6 +12,7 @@ export function AppShell() {
   const [tab, setTab] = useState<Tab>("home")
 
   const handleChangeTab = useCallback((newTab: Tab) => {
+    window.scrollTo(0, 0)
     setTab(newTab)
   }, [])
 
@@ -36,13 +37,13 @@ export function AppShell() {
 
   return (
     <div className="mx-auto min-h-dvh w-full max-w-lg bg-background">
-      <main>
-        <section className={tab === "home" ? "" : "hidden"}><HomePage onOpenSettings={() => setTab("settings")} /></section>
-        <section className={tab === "sites" ? "" : "hidden"}><CatalogPage kind="site" /></section>
-        <section className={tab === "tools" ? "" : "hidden"}><CatalogPage kind="tool" /></section>
-        <section className={tab === "ai" ? "" : "hidden"}><AiChat /></section>
-        <section className={tab === "favorites" ? "" : "hidden"}><FavoritesPage /></section>
-        <section className={tab === "settings" ? "" : "hidden"}><SettingsPage /></section>
+      <main className="relative">
+        <section className={`transition-all duration-200 ease-out ${tab === "home" ? "relative opacity-100 translate-y-0" : "pointer-events-none absolute inset-0 opacity-0 translate-y-2"}`}><HomePage onOpenSettings={() => setTab("settings")} /></section>
+        <section className={`transition-all duration-200 ease-out ${tab === "sites" ? "relative opacity-100 translate-y-0" : "pointer-events-none absolute inset-0 opacity-0 translate-y-2"}`}><CatalogPage kind="site" /></section>
+        <section className={`transition-all duration-200 ease-out ${tab === "tools" ? "relative opacity-100 translate-y-0" : "pointer-events-none absolute inset-0 opacity-0 translate-y-2"}`}><CatalogPage kind="tool" /></section>
+        <section className={`transition-all duration-200 ease-out ${tab === "ai" ? "relative opacity-100 translate-y-0" : "pointer-events-none absolute inset-0 opacity-0 translate-y-2"}`}><AiChat /></section>
+        <section className={`transition-all duration-200 ease-out ${tab === "favorites" ? "relative opacity-100 translate-y-0" : "pointer-events-none absolute inset-0 opacity-0 translate-y-2"}`}><FavoritesPage /></section>
+        <section className={`transition-all duration-200 ease-out ${tab === "settings" ? "relative opacity-100 translate-y-0" : "pointer-events-none absolute inset-0 opacity-0 translate-y-2"}`}><SettingsPage /></section>
       </main>
       <BottomNav active={tab} onChange={handleChangeTab} />
     </div>
