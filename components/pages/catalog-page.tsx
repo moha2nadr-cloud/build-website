@@ -72,7 +72,7 @@ export function CatalogPage({ kind }: { kind: "site" | "tool" }) {
   }, [content?.items, kind, categoryId, query, sort])
 
   return (
-    <div className="flex flex-col gap-4 px-4 pb-32 pt-6">
+    <div className="flex flex-col gap-4 px-4 pb-24 pt-6">
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}

@@ -15,7 +15,7 @@ export function HomePage({ onOpenSettings }: { onOpenSettings?: () => void }) {
   const intervalSeconds = Number(settings.slider_interval || "5")
 
   return (
-    <div className="flex flex-col gap-6 px-4 pb-32 pt-6">
+    <div className="flex flex-col gap-6 px-4 pb-24 pt-6">
       <motion.header
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
