@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Newspaper, Settings } from "lucide-react"
+import { Loader2, Newspaper, Settings } from "lucide-react"
 import { useApp } from "@/components/app-provider"
 import { useContent } from "@/hooks/use-content"
 import { HeroSlider } from "@/components/home/hero-slider"
@@ -36,7 +36,9 @@ export function HomePage({ onOpenSettings }: { onOpenSettings?: () => void }) {
       </motion.header>
 
       {isLoading ? (
-        <div className="h-44 animate-pulse rounded-3xl bg-secondary" />
+        <div className="flex items-center justify-center py-20">
+          <Loader2 className="size-8 animate-spin text-primary" />
+        </div>
       ) : (
         <HeroSlider
           slides={content?.slides ?? []}
@@ -51,10 +53,8 @@ export function HomePage({ onOpenSettings }: { onOpenSettings?: () => void }) {
         </div>
 
         {isLoading ? (
-          <div className="flex flex-col gap-4">
-            {[0, 1].map((i) => (
-              <div key={i} className="h-40 animate-pulse rounded-3xl bg-secondary" />
-            ))}
+          <div className="flex items-center justify-center py-10">
+            <Loader2 className="size-8 animate-spin text-primary" />
           </div>
         ) : (content?.posts.length ?? 0) === 0 ? (
           <p className="rounded-3xl border border-dashed border-border bg-secondary py-10 text-center text-sm text-muted-foreground">

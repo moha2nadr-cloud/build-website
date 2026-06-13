@@ -15,7 +15,7 @@ export function AiChat() {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: "assistant",
-      content: "مرحباً! أنا المساعد الذكي لتطبيق سند. كيف يمكنني مساعدتك اليوم؟",
+      content: "مرحباً! أنا **سند**، المساعد الذكي لهذه المنصة. كيف يمكنني مساعدتك اليوم؟",
     },
   ])
   const [input, setInput] = useState("")
