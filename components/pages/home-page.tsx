@@ -1,13 +1,13 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Newspaper } from "lucide-react"
+import { Newspaper, Settings } from "lucide-react"
 import { useApp } from "@/components/app-provider"
 import { useContent } from "@/hooks/use-content"
 import { HeroSlider } from "@/components/home/hero-slider"
 import { PostCard } from "@/components/home/post-card"
 
-export function HomePage() {
+export function HomePage({ onOpenSettings }: { onOpenSettings?: () => void }) {
   const { t, user } = useApp()
   const { content, isLoading } = useContent()
 
@@ -20,12 +20,19 @@ export function HomePage() {
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.25 }}
-        className="flex items-center"
+        className="flex items-center justify-between"
       >
         <h1 className="flex items-baseline gap-2 text-xl font-bold text-foreground">
           <span className="text-muted-foreground">{t("hello")}</span>
           <span>{user?.name ?? ""}</span>
         </h1>
+        <button
+          onClick={onOpenSettings}
+          aria-label={t("settings")}
+          className="flex size-10 items-center justify-center rounded-2xl bg-secondary text-secondary-foreground transition-colors hover:bg-accent"
+        >
+          <Settings className="size-5" />
+        </button>
       </motion.header>
 
       {isLoading ? (

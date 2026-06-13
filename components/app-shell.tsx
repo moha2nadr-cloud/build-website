@@ -7,8 +7,9 @@ import { HomePage } from "@/components/pages/home-page"
 import { CatalogPage } from "@/components/pages/catalog-page"
 import { FavoritesPage } from "@/components/pages/favorites-page"
 import { SettingsPage } from "@/components/pages/settings-page"
+import { AiChat } from "@/components/pages/ai-chat"
 
-const defaultScroll: Record<Tab, number> = { home: 0, sites: 0, tools: 0, favorites: 0, settings: 0 }
+const defaultScroll: Record<Tab, number> = { home: 0, sites: 0, tools: 0, ai: 0, favorites: 0, settings: 0 }
 
 export function AppShell() {
   const [tab, setTab] = useState<Tab>("home")
@@ -32,9 +33,10 @@ export function AppShell() {
             window.scrollTo(0, scrollPos.current[tab])
           }}
         >
-          {tab === "home" && <HomePage />}
+          {tab === "home" && <HomePage onOpenSettings={() => setTab("settings")} />}
           {tab === "sites" && <CatalogPage kind="site" />}
           {tab === "tools" && <CatalogPage kind="tool" />}
+          {tab === "ai" && <AiChat />}
           {tab === "favorites" && <FavoritesPage />}
           {tab === "settings" && <SettingsPage />}
         </motion.main>

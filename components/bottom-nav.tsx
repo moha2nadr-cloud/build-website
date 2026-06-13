@@ -1,18 +1,18 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Home, Globe, Wrench, Bookmark, Settings } from "lucide-react"
+import { Home, Globe, Wrench, Bot, Bookmark } from "lucide-react"
 import { useApp } from "@/components/app-provider"
 import type { TranslationKey } from "@/lib/i18n"
 
-export type Tab = "home" | "sites" | "tools" | "favorites" | "settings"
+export type Tab = "home" | "sites" | "tools" | "ai" | "favorites" | "settings"
 
 const tabs: { id: Tab; labelKey: TranslationKey; icon: typeof Home }[] = [
   { id: "home", labelKey: "home", icon: Home },
   { id: "sites", labelKey: "sites", icon: Globe },
   { id: "tools", labelKey: "tools", icon: Wrench },
+  { id: "ai", labelKey: "aiAssistant", icon: Bot },
   { id: "favorites", labelKey: "favorites", icon: Bookmark },
-  { id: "settings", labelKey: "settings", icon: Settings },
 ]
 
 export function BottomNav({
