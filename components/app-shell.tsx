@@ -42,7 +42,7 @@ export function AppShell() {
   }, [tab])
 
   return (
-    <div className="mx-auto min-h-dvh w-full max-w-lg bg-background">
+    <div className="mx-auto w-full max-w-lg bg-background">
       <main className="relative">
         <section className={`transition-all duration-200 ease-out ${tab === "home" ? "relative opacity-100 translate-y-0" : "pointer-events-none absolute inset-0 opacity-0 translate-y-2"}`}><HomePage onOpenSettings={() => setTab("settings")} /></section>
         <section className={`transition-all duration-200 ease-out ${tab === "sites" ? "relative opacity-100 translate-y-0" : "pointer-events-none absolute inset-0 opacity-0 translate-y-2"}`}><CatalogPage kind="site" /></section>
