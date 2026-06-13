@@ -10,11 +10,17 @@ import { AiChat } from "@/components/pages/ai-chat"
 
 export function AppShell() {
   const [tab, setTab] = useState<Tab>("home")
+  const scrollPos = useRef<Record<Tab, number>>({ home: 0, sites: 0, tools: 0, ai: 0, favorites: 0, settings: 0 })
 
   const handleChangeTab = useCallback((newTab: Tab) => {
-    window.scrollTo(0, 0)
+    scrollPos.current[tab] = window.scrollY
     setTab(newTab)
-  }, [])
+  }, [tab])
+
+  // Restore scroll when tab changes
+  useEffect(() => {
+    window.scrollTo(0, scrollPos.current[tab])
+  }, [tab])
 
   // Back button: stay in SPA, go to home
   useEffect(() => {
