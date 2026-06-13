@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react"
 import { motion } from "framer-motion"
 import { Bot, Send, User, Square } from "lucide-react"
-import { useApp } from "@/components/app-provider"
 
 const IDLE_TIMEOUT = 10 * 60 * 1000 // 10 minutes
 
@@ -20,7 +19,6 @@ const initialMessages: ChatMessage[] = [
 ]
 
 export function AiChat() {
-  const { t } = useApp()
   const [messages, setMessages] = useState<ChatMessage[]>(initialMessages)
   const [input, setInput] = useState("")
   const [loading, setLoading] = useState(false)
@@ -67,13 +65,12 @@ export function AiChat() {
 
       const reply = data.choices?.[0]?.message?.content || "عذراً، لم أتمكن من الحصول على رد."
       setMessages((prev) => [...prev, { role: "assistant", content: reply }])
-    } catch (e) {
-      const errMsg = e instanceof Error ? e.message : "خطأ غير معروف"
+    } catch {
       setMessages((prev) => [
         ...prev,
         {
           role: "assistant",
-          content: `❌ ${errMsg}`,
+          content: "عذراً، هناك خطأ تقني. نعمل على إصلاحه.",
         },
       ])
     } finally {
@@ -119,7 +116,7 @@ export function AiChat() {
               {msg.role === "user" ? <User className="size-4" /> : <Bot className="size-4" />}
             </span>
             <div
-              className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
+              className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed whitespace-pre-wrap ${
                 msg.role === "user"
                   ? "bg-primary text-primary-foreground"
                   : "bg-secondary text-secondary-foreground"
