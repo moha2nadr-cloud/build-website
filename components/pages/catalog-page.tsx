@@ -39,7 +39,6 @@ export function CatalogPage({ kind }: { kind: "site" | "tool" }) {
     if (categoryId !== null && !q) {
       list = list.filter((i) => i.categoryId === categoryId)
     }
-    const q = query.trim().toLowerCase()
     if (q) {
       list = list.filter(
         (i) =>
