@@ -72,7 +72,7 @@ export function SettingsPage() {
   ]
 
   return (
-    <div className="flex flex-col gap-4 px-4 pb-18 pt-6">
+    <div className="flex flex-col gap-4 px-4 pb-20 pt-6">
       <motion.h1
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
