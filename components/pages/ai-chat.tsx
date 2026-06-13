@@ -1,30 +1,48 @@
 "use client"
 
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { motion } from "framer-motion"
 import { Bot, Send, User, Square } from "lucide-react"
 import { useApp } from "@/components/app-provider"
+
+const IDLE_TIMEOUT = 10 * 60 * 1000 // 10 minutes
 
 interface ChatMessage {
   role: "user" | "assistant"
   content: string
 }
 
+const initialMessages: ChatMessage[] = [
+  {
+    role: "assistant",
+    content: "مرحباً! أنا **سند**، المساعد الذكي لهذه المنصة. كيف يمكنني مساعدتك اليوم؟",
+  },
+]
+
 export function AiChat() {
   const { t } = useApp()
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    {
-      role: "assistant",
-      content: "مرحباً! أنا **سند**، المساعد الذكي لهذه المنصة. كيف يمكنني مساعدتك اليوم؟",
-    },
-  ])
+  const [messages, setMessages] = useState<ChatMessage[]>(initialMessages)
   const [input, setInput] = useState("")
   const [loading, setLoading] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
+  const lastActivity = useRef(Date.now())
+
+  // Reset chat after 10 min of inactivity
+  useEffect(() => {
+    const id = setInterval(() => {
+      if (Date.now() - lastActivity.current >= IDLE_TIMEOUT) {
+        setMessages(initialMessages)
+      }
+    }, 30_000)
+    return () => clearInterval(id)
+  }, [])
+
+  const touch = () => { lastActivity.current = Date.now() }
 
   const sendMessage = async () => {
     const text = input.trim()
     if (!text || loading) return
+    touch()
     setInput("")
     setLoading(true)
 
@@ -59,6 +77,7 @@ export function AiChat() {
         },
       ])
     } finally {
+      touch()
       setLoading(false)
       inputRef.current?.focus()
     }
@@ -130,7 +149,10 @@ export function AiChat() {
         <input
           ref={inputRef}
           value={input}
-          onChange={(e) => setInput(e.target.value)}
+          onChange={(e) => {
+            touch()
+            setInput(e.target.value)
+          }}
           onKeyDown={(e) => {
             if (e.key === "Enter" && !e.shiftKey) {
               e.preventDefault()
