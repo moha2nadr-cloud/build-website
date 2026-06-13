@@ -15,6 +15,7 @@ import {
   Check,
   Mail,
   Phone,
+  MessageSquarePlus,
 } from "lucide-react"
 import { useApp } from "@/components/app-provider"
 import { useContent } from "@/hooks/use-content"
@@ -55,6 +56,12 @@ export function SettingsPage() {
       label: t("guide"),
       value: "",
       onClick: () => setGuideOpen(true),
+    },
+    {
+      icon: MessageSquarePlus,
+      label: t("suggestions"),
+      value: "",
+      onClick: () => window.open("mailto:support.nova.sy@gmail.com"),
     },
     {
       icon: Tag,
