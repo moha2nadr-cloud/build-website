@@ -43,14 +43,14 @@ export function AppShell() {
 
   return (
     <div className="mx-auto w-full max-w-lg bg-background">
-      <style>{`@keyframes fadeIn{from{opacity:0}to{opacity:1}}`}</style>
+      <style>{`@keyframes pageIn{from{opacity:0;transform:scale(0.97)}to{opacity:1;transform:scale(1)}}`}</style>
       <main>
-        <section style={{ animation: tab === "home" ? "fadeIn 0.15s ease-out" : "none", display: tab === "home" ? "" : "none" }}><HomePage onOpenSettings={() => setTab("settings")} /></section>
-        <section style={{ animation: tab === "sites" ? "fadeIn 0.15s ease-out" : "none", display: tab === "sites" ? "" : "none" }}><CatalogPage kind="site" /></section>
-        <section style={{ animation: tab === "tools" ? "fadeIn 0.15s ease-out" : "none", display: tab === "tools" ? "" : "none" }}><CatalogPage kind="tool" /></section>
-        <section style={{ animation: tab === "ai" ? "fadeIn 0.15s ease-out" : "none", display: tab === "ai" ? "" : "none" }}><AiChat /></section>
-        <section style={{ animation: tab === "favorites" ? "fadeIn 0.15s ease-out" : "none", display: tab === "favorites" ? "" : "none" }}><FavoritesPage /></section>
-        <section style={{ animation: tab === "settings" ? "fadeIn 0.15s ease-out" : "none", display: tab === "settings" ? "" : "none" }}><SettingsPage /></section>
+        <section style={{ animation: tab === "home" ? "pageIn 0.2s ease-out" : "none", display: tab === "home" ? "" : "none" }}><HomePage onOpenSettings={() => setTab("settings")} /></section>
+        <section style={{ animation: tab === "sites" ? "pageIn 0.2s ease-out" : "none", display: tab === "sites" ? "" : "none" }}><CatalogPage kind="site" /></section>
+        <section style={{ animation: tab === "tools" ? "pageIn 0.2s ease-out" : "none", display: tab === "tools" ? "" : "none" }}><CatalogPage kind="tool" /></section>
+        <section style={{ animation: tab === "ai" ? "pageIn 0.2s ease-out" : "none", display: tab === "ai" ? "" : "none" }}><AiChat /></section>
+        <section style={{ animation: tab === "favorites" ? "pageIn 0.2s ease-out" : "none", display: tab === "favorites" ? "" : "none" }}><FavoritesPage /></section>
+        <section style={{ animation: tab === "settings" ? "pageIn 0.2s ease-out" : "none", display: tab === "settings" ? "" : "none" }}><SettingsPage /></section>
       </main>
       {tab !== "settings" && <BottomNav active={tab} onChange={handleChangeTab} />}
     </div>
