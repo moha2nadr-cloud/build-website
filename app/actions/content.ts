@@ -54,7 +54,7 @@ export async function likePost(postId: number, unlike: boolean) {
     .update(posts)
     .set({
       likesCount: unlike
-        ? sql`GREATEST(${posts.likesCount} - 1, 0)`
+        ? sql`CASE WHEN ${posts.likesCount} - 1 < 0 THEN 0 ELSE ${posts.likesCount} - 1 END`
         : sql`${posts.likesCount} + 1`,
     })
     .where(eq(posts.id, postId))

@@ -1,8 +1,9 @@
-import { drizzle } from "drizzle-orm/node-postgres"
-import { Pool } from "pg"
+import { drizzle } from "drizzle-orm/libsql"
+import { createClient } from "@libsql/client"
 import * as schema from "./schema"
 
-export const pool = new Pool({
-  connectionString: process.env.SANAD_DATABASE_URL || process.env.DATABASE_URL,
+export const client = createClient({
+  url: process.env.TURSO_DATABASE_URL || process.env.DATABASE_URL!,
+  authToken: process.env.TURSO_AUTH_TOKEN,
 })
-export const db = drizzle(pool, { schema })
+export const db = drizzle(client, { schema })
