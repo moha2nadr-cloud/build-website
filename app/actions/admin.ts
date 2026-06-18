@@ -258,5 +258,5 @@ export async function deleteItem(id: number) {
 export async function deleteComment(id: number) {
   await requireAdmin()
   await db.delete(comments).where(eq(comments.id, id))
-  revalidateTag(CONTENT_CACHE_TAG)
+  revalidateTag("comments")
 }

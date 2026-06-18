@@ -13,29 +13,23 @@ import {
 import { asc, desc, eq, sql } from "drizzle-orm"
 
 const CONTENT_CACHE_TAG = "app-content"
+const COMMENTS_CACHE_TAG = "comments"
 
 async function fetchAllContent() {
-  const [
-    slidesData,
-    settingsData,
-    postsData,
-    commentsData,
-    categoriesData,
-    itemsData,
-  ] = await Promise.all([
-    db.select().from(slides).orderBy(asc(slides.sortOrder), asc(slides.id)),
-    db.select().from(appSettings),
-    db
-      .select()
-      .from(posts)
-      .orderBy(desc(posts.pinned), desc(posts.createdAt)),
-    db.select().from(comments).orderBy(asc(comments.createdAt)),
-    db
-      .select()
-      .from(categories)
-      .orderBy(asc(categories.sortOrder), asc(categories.id)),
-    db.select().from(items).orderBy(asc(items.cardNumber), asc(items.id)),
-  ])
+  const [slidesData, settingsData, postsData, categoriesData, itemsData] =
+    await Promise.all([
+      db.select().from(slides).orderBy(asc(slides.sortOrder), asc(slides.id)),
+      db.select().from(appSettings),
+      db
+        .select()
+        .from(posts)
+        .orderBy(desc(posts.pinned), desc(posts.createdAt)),
+      db
+        .select()
+        .from(categories)
+        .orderBy(asc(categories.sortOrder), asc(categories.id)),
+      db.select().from(items).orderBy(asc(items.cardNumber), asc(items.id)),
+    ])
 
   const settings: Record<string, string> = {}
   for (const s of settingsData) settings[s.key] = s.value
@@ -44,7 +38,6 @@ async function fetchAllContent() {
     slides: slidesData,
     settings,
     posts: postsData,
-    comments: commentsData,
     categories: categoriesData,
     items: itemsData,
   }
@@ -54,6 +47,14 @@ export const getAppContent = unstable_cache(
   fetchAllContent,
   [CONTENT_CACHE_TAG],
   { tags: [CONTENT_CACHE_TAG], revalidate: 600 },
+)
+
+export const getAllComments = unstable_cache(
+  async () => {
+    return db.select().from(comments).orderBy(asc(comments.createdAt))
+  },
+  [COMMENTS_CACHE_TAG],
+  { tags: [COMMENTS_CACHE_TAG], revalidate: 60 },
 )
 
 export type AppContent = Awaited<ReturnType<typeof fetchAllContent>>
@@ -67,7 +68,6 @@ export async function likePost(postId: number, unlike: boolean) {
         : sql`${posts.likesCount} + 1`,
     })
     .where(eq(posts.id, postId))
-  revalidateTag(CONTENT_CACHE_TAG)
 }
 
 export async function addComment(
@@ -82,6 +82,6 @@ export async function addComment(
     .insert(comments)
     .values({ postId, authorName: author.slice(0, 100), content: trimmed.slice(0, 1000) })
     .returning()
-  revalidateTag(CONTENT_CACHE_TAG)
+  revalidateTag(COMMENTS_CACHE_TAG)
   return created
 }
