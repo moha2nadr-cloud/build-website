@@ -1,7 +1,7 @@
 "use client"
 
-import { useState } from "react"
-import { Plus, Pencil, Trash2, FolderPlus, Tag } from "lucide-react"
+import { useState, useMemo } from "react"
+import { Plus, Pencil, Trash2, FolderPlus, Tag, Search } from "lucide-react"
 import { useContent } from "@/hooks/use-content"
 import {
   createItem,
@@ -45,6 +45,13 @@ export function ItemsAdmin({ kind }: { kind: "site" | "tool" }) {
 
   const items = (content?.items ?? []).filter((i) => i.kind === kind)
   const categories = (content?.categories ?? []).filter((c) => c.kind === kind)
+
+  const [itemQuery, setItemQuery] = useState("")
+  const filteredItems = useMemo(() => {
+    const q = itemQuery.trim().toLowerCase()
+    if (!q) return items
+    return items.filter((i) => i.name.toLowerCase().startsWith(q))
+  }, [items, itemQuery])
 
   const openCreate = () => {
     setEditing(null)
@@ -181,6 +188,15 @@ export function ItemsAdmin({ kind }: { kind: "site" | "tool" }) {
       </div>
 
       {/* Items */}
+      <div className="relative">
+        <Search className="pointer-events-none absolute top-1/2 -translate-y-1/2 size-4 text-muted-foreground rtl:right-3.5 ltr:left-3.5" />
+        <input
+          value={itemQuery}
+          onChange={(e) => setItemQuery(e.target.value)}
+          placeholder={kind === "site" ? "ابحث عن موقع..." : "ابحث عن أداة..."}
+          className="w-full rounded-2xl border border-input bg-card py-2.5 text-sm text-foreground outline-none transition-all placeholder:text-muted-foreground focus:border-primary/50 rtl:pr-10 rtl:pl-4 ltr:pl-10 ltr:pr-4"
+        />
+      </div>
       <button
         onClick={openCreate}
         className="flex items-center justify-center gap-2 rounded-2xl border border-dashed border-primary bg-primary/5 py-3.5 text-sm font-semibold text-primary"
@@ -190,7 +206,7 @@ export function ItemsAdmin({ kind }: { kind: "site" | "tool" }) {
       </button>
 
       <div className="flex flex-col gap-3">
-        {items.map((i) => (
+        {filteredItems.map((i) => (
           <div
             key={i.id}
             className="flex items-center gap-3 rounded-2xl border border-border bg-card p-3"
@@ -223,9 +239,9 @@ export function ItemsAdmin({ kind }: { kind: "site" | "tool" }) {
             </button>
           </div>
         ))}
-        {items.length === 0 && (
+        {filteredItems.length === 0 && (
           <p className="rounded-2xl border border-dashed border-border bg-secondary py-8 text-center text-sm text-muted-foreground">
-            لا توجد عناصر
+            {itemQuery ? "لا توجد نتائج" : "لا توجد عناصر"}
           </p>
         )}
       </div>
