@@ -1,5 +1,6 @@
 "use server"
 
+import { revalidateTag } from "next/cache"
 import { db } from "@/lib/db"
 import {
   slides,
@@ -10,6 +11,8 @@ import {
   items,
 } from "@/lib/db/schema"
 import { eq } from "drizzle-orm"
+
+const CONTENT_CACHE_TAG = "app-content"
 import { cookies } from "next/headers"
 
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD!
@@ -58,6 +61,7 @@ export async function createSlide(data: {
     title: data.title || null,
     sortOrder: data.sortOrder ?? 0,
   })
+  revalidateTag(CONTENT_CACHE_TAG)
 }
 
 export async function updateSlide(
@@ -73,11 +77,13 @@ export async function updateSlide(
       sortOrder: data.sortOrder ?? 0,
     })
     .where(eq(slides.id, id))
+  revalidateTag(CONTENT_CACHE_TAG)
 }
 
 export async function deleteSlide(id: number) {
   await requireAdmin()
   await db.delete(slides).where(eq(slides.id, id))
+  revalidateTag(CONTENT_CACHE_TAG)
 }
 
 // ---------- Settings ----------
@@ -91,6 +97,7 @@ export async function updateSetting(key: string, value: string) {
       target: appSettings.key,
       set: { value, updatedAt: new Date() },
     })
+  revalidateTag(CONTENT_CACHE_TAG)
 }
 
 // ---------- Posts ----------
@@ -112,6 +119,7 @@ export async function createPost(data: {
     publisherName: data.publisherName,
     pinned: data.pinned,
   })
+  revalidateTag(CONTENT_CACHE_TAG)
 }
 
 export async function updatePost(
@@ -137,12 +145,14 @@ export async function updatePost(
       pinned: data.pinned,
     })
     .where(eq(posts.id, id))
+  revalidateTag(CONTENT_CACHE_TAG)
 }
 
 export async function deletePost(id: number) {
   await requireAdmin()
   await db.delete(comments).where(eq(comments.postId, id))
   await db.delete(posts).where(eq(posts.id, id))
+  revalidateTag(CONTENT_CACHE_TAG)
 }
 
 // ---------- Categories ----------
@@ -160,6 +170,7 @@ export async function createCategory(data: {
     nameEn: data.nameEn || null,
     sortOrder: data.sortOrder ?? 0,
   })
+  revalidateTag(CONTENT_CACHE_TAG)
 }
 
 export async function updateCategory(
@@ -175,11 +186,13 @@ export async function updateCategory(
       sortOrder: data.sortOrder ?? 0,
     })
     .where(eq(categories.id, id))
+  revalidateTag(CONTENT_CACHE_TAG)
 }
 
 export async function deleteCategory(id: number) {
   await requireAdmin()
   await db.delete(categories).where(eq(categories.id, id))
+  revalidateTag(CONTENT_CACHE_TAG)
 }
 
 // ---------- Items (sites & tools) ----------
@@ -205,6 +218,7 @@ export async function createItem(data: {
     pricing: data.pricing || null,
     categoryId: data.categoryId ?? null,
   })
+  revalidateTag(CONTENT_CACHE_TAG)
 }
 
 export async function updateItem(
@@ -232,14 +246,17 @@ export async function updateItem(
       categoryId: data.categoryId ?? null,
     })
     .where(eq(items.id, id))
+  revalidateTag(CONTENT_CACHE_TAG)
 }
 
 export async function deleteItem(id: number) {
   await requireAdmin()
   await db.delete(items).where(eq(items.id, id))
+  revalidateTag(CONTENT_CACHE_TAG)
 }
 
 export async function deleteComment(id: number) {
   await requireAdmin()
   await db.delete(comments).where(eq(comments.id, id))
+  revalidateTag(CONTENT_CACHE_TAG)
 }

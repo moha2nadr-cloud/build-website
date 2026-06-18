@@ -1,5 +1,6 @@
 "use server"
 
+import { unstable_cache, revalidateTag } from "next/cache"
 import { db } from "@/lib/db"
 import {
   slides,
@@ -11,7 +12,9 @@ import {
 } from "@/lib/db/schema"
 import { asc, desc, eq, sql } from "drizzle-orm"
 
-export async function getAppContent() {
+const CONTENT_CACHE_TAG = "app-content"
+
+async function fetchAllContent() {
   const [
     slidesData,
     settingsData,
@@ -47,7 +50,13 @@ export async function getAppContent() {
   }
 }
 
-export type AppContent = Awaited<ReturnType<typeof getAppContent>>
+export const getAppContent = unstable_cache(
+  fetchAllContent,
+  [CONTENT_CACHE_TAG],
+  { tags: [CONTENT_CACHE_TAG], revalidate: 600 },
+)
+
+export type AppContent = Awaited<ReturnType<typeof fetchAllContent>>
 
 export async function likePost(postId: number, unlike: boolean) {
   await db
@@ -58,6 +67,7 @@ export async function likePost(postId: number, unlike: boolean) {
         : sql`${posts.likesCount} + 1`,
     })
     .where(eq(posts.id, postId))
+  revalidateTag(CONTENT_CACHE_TAG)
 }
 
 export async function addComment(
@@ -72,5 +82,6 @@ export async function addComment(
     .insert(comments)
     .values({ postId, authorName: author.slice(0, 100), content: trimmed.slice(0, 1000) })
     .returning()
+  revalidateTag(CONTENT_CACHE_TAG)
   return created
 }
