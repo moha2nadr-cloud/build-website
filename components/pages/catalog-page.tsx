@@ -40,10 +40,8 @@ export function CatalogPage({ kind }: { kind: "site" | "tool" }) {
       list = list.filter((i) => i.categoryId === categoryId)
     }
     if (q) {
-      list = list.filter(
-        (i) =>
-          i.name.toLowerCase().includes(q) ||
-          i.description.toLowerCase().includes(q),
+      list = list.filter((i) =>
+        i.name.toLowerCase().startsWith(q),
       )
     }
     switch (sort) {
